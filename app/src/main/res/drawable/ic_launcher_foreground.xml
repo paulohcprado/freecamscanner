@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Sombra da folha -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M40.5,37.5H62.5L70.5,45.5V73.5H40.5Z" />
+
+    <!-- Folha de documento com canto dobrado -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M39,36H61L69,44V72H39Z" />
+
+    <!-- Dobra do canto superior direito -->
+    <path
+        android:fillColor="#FFC7D7FE"
+        android:pathData="M61,36V42.5Q61,44 62.5,44H69Z" />
+
+    <!-- Linhas de texto -->
+    <path
+        android:fillColor="#FF94A3B8"
+        android:pathData="M43,45.2h12v1.8h-12z M43,49.4h21.5v1.8h-21.5z M43,58.2h21.5v1.8h-21.5z M43,62.4h21.5v1.8h-21.5z M43,66.6h14v1.8h-14z" />
+
+    <!-- Cantoneiras de mira do scanner -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32,39V31H40 M68,31H76V39 M76,69V77H68 M40,77H32V69"
+        android:strokeWidth="2.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Brilho do feixe laser -->
+    <path
+        android:fillColor="#402ED3B7"
+        android:pathData="M33,51.6h42v4.8h-42z" />
+
+    <!-- Feixe laser esmeralda -->
+    <path
+        android:fillColor="#FF2ED3B7"
+        android:pathData="M33,53.1h42v1.8h-42z" />
+</vector>

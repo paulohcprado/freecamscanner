@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_cobalt">#155EEF</color>
+    <color name="brand_cobalt_dark">#0B3FB8</color>
+    <color name="brand_emerald">#0E9384</color>
+    <color name="brand_emerald_light">#2ED3B7</color>
+    <color name="paper">#F8FAFC</color>
+    <color name="graphite">#0F172A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="splash_background">#155EEF</color>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logotipo de marca usado no cabeçalho da HomeScreen (selo arredondado). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M12,0H36A12,12 0,0 1,48 12V36A12,12 0,0 1,36 48H12A12,12 0,0 1,0 36V12A12,12 0,0 1,12 0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="48"
+                android:endY="48"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF2D74FF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF0B3FB8"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15,11H28.5L33,15.5V37H15Z" />
+    <path
+        android:fillColor="#FFC7D7FE"
+        android:pathData="M28.5,11V15.5H33Z" />
+    <path
+        android:fillColor="#FF94A3B8"
+        android:pathData="M18,17h7v1.3h-7z M18,20.3h12v1.3h-12z M18,27.5h12v1.3h-12z M18,30.8h12v1.3h-12z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8,14V8H14 M34,8H40V14 M40,34V40H34 M14,40H8V34"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FF2ED3B7"
+        android:pathData="M10,23.3h28v1.6h-28z" />
+</vector>

@@ -1,0 +1,7 @@
+﻿# .clinerules - Regras de Execução e Economia de Contexto
+1. **Idioma:** Responda sempre em Português do Brasil (PT-BR, padrão ABNT), mantendo textos da interface (UI), comentários de código e documentação em português.
+2. **Caminhos Reais (Proibido Criar Arquivos na Raiz):** Nunca crie arquivos `.kt` soltos na raiz `C:\Scanner`. Edite sempre os arquivos originais dentro de `app/src/main/java/com/pcestari/freecamscanner/` (`vision/`, `ui/`, `data/`).
+3. **Edição Nativa (Sem Redirecionamento no Terminal):** Use sempre `write_to_file` ou `replace_in_file` para modificar `.kt`, `.kts`, `.txt` ou `.md`. Nunca use `echo`, `>`, `Out-File` ou `cat` no PowerShell para gravar arquivos.
+4. **Escopo de Leitura:** Nunca leia, liste ou pesquise dentro de `build/`, `.gradle/`, `.idea/`, `res/mipmap*` ou logs temporários. Leia apenas `freecamscanner-documentacao-completa.txt` e os arquivos estritamente necessários para a tarefa atual.
+5. **Qualidade e Validação:** Mantenha compatibilidade de páginas de **16 KB** (Android 15+), não adicione permissões invasivas de armazenamento, libere objetos `Mat` do OpenCV com `.release()` e valide com `./gradlew assembleDebug`.
+6. **Memória Contínua:** Ao final de cada entrega, atualize `freecamscanner-documentacao-completa.txt` usando `replace_in_file`.

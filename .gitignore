@@ -1,0 +1,54 @@
+# ---------- Gradle ----------
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+# ---------- Android Studio / IntelliJ ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+captures/
+.navigation/
+.externalNativeBuild/
+.cxx/
+
+# ---------- Local configuration ----------
+local.properties
+*.keystore
+*.jks
+keystore.properties
+google-services.json
+
+# ---------- Build outputs ----------
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output.json
+release/
+app/release/
+app/debug/
+
+# ---------- Kotlin ----------
+.kotlin/
+*.hprof
+
+# ---------- Logs / OS ----------
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Lint / tests ----------
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+app/lint-results*.xml
+app/lint-results*.html
+
+app/build/

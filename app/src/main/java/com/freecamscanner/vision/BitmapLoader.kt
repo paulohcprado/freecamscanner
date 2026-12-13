@@ -12,14 +12,14 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * Carregamento seguro de imagens com downsampling (inSampleSize) e correÃ§Ã£o de orientaÃ§Ã£o EXIF.
+ * Carregamento seguro de imagens com downsampling (inSampleSize) e correção de orientação EXIF.
  * Limita o lado maior a [MAX_PROCESSING_SIDE] para evitar OOM durante o processamento.
  */
 object BitmapLoader {
 
     const val MAX_PROCESSING_SIDE = 2400
 
-    /** Maior potÃªncia de 2 que mantÃ©m o lado maior decodificado â‰¥ [maxSide]. */
+    /** Maior potência de 2 que mantém o lado maior decodificado ≥ [maxSide]. */
     fun calculateInSampleSize(width: Int, height: Int, maxSide: Int): Int {
         if (width <= 0 || height <= 0 || maxSide <= 0) return 1
         var sample = 1
@@ -44,10 +44,10 @@ object BitmapLoader {
                 ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
             }
         }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL
-        return decode({ resolver.openInputStream(uri) ?: error("NÃ£o foi possÃ­vel abrir $uri") }, maxSide, orientation)
+        return decode({ resolver.openInputStream(uri) ?: error("Não foi possível abrir $uri") }, maxSide, orientation)
     }
 
-    /** LÃª apenas as dimensÃµes (sem alocar pixels). */
+    /** Lê apenas as dimensões (sem alocar pixels). */
     fun readSize(path: String): Pair<Int, Int> {
         val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, opts)

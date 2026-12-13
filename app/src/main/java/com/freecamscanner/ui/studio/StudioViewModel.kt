@@ -65,7 +65,7 @@ class StudioViewModel(
     val export: StateFlow<ExportUiState> = _export.asStateFlow()
     private var estimateJob: Job? = null
 
-    /** Gera miniaturas reais dos filtros para a pÃ¡gina atual (recorte + rotaÃ§Ã£o). */
+    /** Gera miniaturas reais dos filtros para a página atual (recorte + rotação). */
     fun loadPreviews(page: PageEntity) {
         val key = "${page.id}|${page.cropPointsJson}|${page.rotationDegrees}"
         if (key == previewKey) return
@@ -76,17 +76,17 @@ class StudioViewModel(
         }
     }
 
-    fun applyFilter(page: PageEntity, filter: FilterType) = runBusy("Aplicando ${filter.label}â€¦") {
+    fun applyFilter(page: PageEntity, filter: FilterType) = runBusy("Aplicando ${filter.label}…") {
         pipeline.reprocessPage(page.id, filterType = filter)
     }
 
-    fun rotate(page: PageEntity) = runBusy("Girando pÃ¡ginaâ€¦") {
+    fun rotate(page: PageEntity) = runBusy("Girando página…") {
         pipeline.reprocessPage(page.id, rotationDegrees = page.rotationDegrees + 90)
     }
 
-    fun applyFilterToAll(filter: FilterType) = runBusy("Aplicando a todas as pÃ¡ginasâ€¦") {
+    fun applyFilterToAll(filter: FilterType) = runBusy("Aplicando a todas as páginas…") {
         pipeline.applyFilterToAll(documentId, filter) { done, total ->
-            _busy.value = BusyState("Aplicando ${filter.label} a todas as pÃ¡ginasâ€¦", done, total)
+            _busy.value = BusyState("Aplicando ${filter.label} a todas as páginas…", done, total)
         }
     }
 
@@ -96,14 +96,14 @@ class StudioViewModel(
 
     fun importFromGallery(uris: List<Uri>) {
         if (uris.isEmpty()) return
-        runBusy("Importando imagensâ€¦") {
-            pipeline.importUris(documentId, uris) { done, total -> _busy.value = BusyState("Importando imagensâ€¦", done, total) }
+        runBusy("Importando imagens…") {
+            pipeline.importUris(documentId, uris) { done, total -> _busy.value = BusyState("Importando imagens…", done, total) }
         }
     }
 
     fun rename(title: String) = viewModelScope.launch { repository.renameDocument(documentId, title) }
 
-    // ------------------------------------------------------------------ ExportaÃ§Ã£o
+    // ------------------------------------------------------------------ Exportação
 
     fun openExport() {
         val title = document.value?.title ?: "Documento"
@@ -124,12 +124,12 @@ class StudioViewModel(
         val format = _export.value.format
         estimateJob = viewModelScope.launch {
             val current = pages.value.ifEmpty { repository.getPages(documentId) }
-            // 1) heurÃ­stica instantÃ¢nea
+            // 1) heurística instantânea
             val quick = withContext(Dispatchers.IO) {
                 QualityPreset.entries.associateWith { exporter.estimate(current, it, format) }
             }
             _export.update { it.copy(estimates = quick, estimatesMeasured = false) }
-            // 2) mediÃ§Ã£o real por amostragem
+            // 2) medição real por amostragem
             val measured = mutableMapOf<QualityPreset, Long>()
             for (preset in QualityPreset.entries) {
                 measured[preset] = withContext(Dispatchers.Default) {

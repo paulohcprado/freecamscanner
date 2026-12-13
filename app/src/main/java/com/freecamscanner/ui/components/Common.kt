@@ -15,6 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,19 +38,23 @@ fun AppLogo(modifier: Modifier = Modifier, markSize: Dp = 40.dp, showTagline: Bo
                     withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold)) { append("CamScanner") }
                 },
                 style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             if (showTagline) {
                 Text(
-                    text = "DIGITAL PAPER Â· PRECISION SCAN",
+                    text = "DIGITAL PAPER · PRECISION SCAN",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
     }
 }
 
-/** ImageRequest para arquivos locais com chave de cache atrelada Ã  data de modificaÃ§Ã£o. */
+/** ImageRequest para arquivos locais com chave de cache atrelada à data de modificação. */
 @Composable
 fun fileImageRequest(path: String?, sizePx: Int? = null): ImageRequest? {
     if (path == null) return null

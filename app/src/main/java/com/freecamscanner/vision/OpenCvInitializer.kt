@@ -4,7 +4,7 @@ import android.util.Log
 import org.opencv.android.OpenCVLoader
 
 /**
- * Inicializa as bibliotecas nativas do OpenCV uma Ãºnica vez (chamado na Application).
+ * Inicializa as bibliotecas nativas do OpenCV uma única vez (chamado na Application).
  * Em caso de falha o app continua funcionando com o caminho de fallback em Kotlin puro.
  */
 object OpenCvInitializer {
@@ -28,7 +28,7 @@ object OpenCvInitializer {
                 System.loadLibrary("opencv_java4")
                 true
             } catch (t: Throwable) {
-                Log.e(TAG, "OpenCV indisponÃ­vel â€“ usando fallback sem visÃ£o computacional", t)
+                Log.e(TAG, "OpenCV indisponível – usando fallback sem visão computacional", t)
                 false
             }
         }

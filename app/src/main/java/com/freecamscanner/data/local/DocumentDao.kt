@@ -34,7 +34,7 @@ interface DocumentDao {
     @Query("DELETE FROM documents WHERE id = :id")
     suspend fun deleteDocument(id: Long)
 
-    // ---------- PÃ¡ginas ----------
+    // ---------- Páginas ----------
     @Query("SELECT * FROM pages WHERE documentId = :documentId ORDER BY pageIndex ASC")
     fun observePages(documentId: Long): Flow<List<PageEntity>>
 
@@ -53,7 +53,7 @@ interface DocumentDao {
     @Update
     suspend fun updatePage(page: PageEntity)
 
-    /** ReordenaÃ§Ã£o: atualiza apenas a posiÃ§Ã£o da pÃ¡gina. */
+    /** Reordenação: atualiza apenas a posição da página. */
     @Query("UPDATE pages SET pageIndex = :pageIndex WHERE id = :pageId")
     suspend fun updatePageIndex(pageId: Long, pageIndex: Int)
 

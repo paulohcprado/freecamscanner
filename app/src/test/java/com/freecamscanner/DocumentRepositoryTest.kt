@@ -142,7 +142,7 @@ private object ImmediateTransaction : TransactionRunner {
     override suspend fun <T> run(block: suspend () -> T): T = block()
 }
 
-/** DAO em memÃ³ria que imita Room (incluindo ON DELETE CASCADE). */
+/** DAO em memória que imita Room (incluindo ON DELETE CASCADE). */
 private class FakeDocumentDao : DocumentDao {
     private val docs = MutableStateFlow<Map<Long, DocumentEntity>>(emptyMap())
     private val pages = MutableStateFlow<Map<Long, PageEntity>>(emptyMap())

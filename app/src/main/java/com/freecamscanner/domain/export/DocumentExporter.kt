@@ -13,7 +13,7 @@ import java.io.FileOutputStream
 import java.io.OutputStream
 import kotlin.math.roundToInt
 
-/** ExportaÃ§Ã£o nativa para PDF (android.graphics.pdf.PdfDocument) e JPEG. */
+/** Exportação nativa para PDF (android.graphics.pdf.PdfDocument) e JPEG. */
 class DocumentExporter {
 
     data class ExportResult(val files: List<File>, val totalBytes: Long, val estimatedBytes: Long)
@@ -48,15 +48,15 @@ class DocumentExporter {
         return ExportResult(files, files.sumOf { it.length() }, estimated)
     }
 
-    /** Estimativa rÃ¡pida baseada nas dimensÃµes (sem decodificar pixels). */
+    /** Estimativa rápida baseada nas dimensões (sem decodificar pixels). */
     fun estimate(pages: List<PageEntity>, preset: QualityPreset, format: ExportFormat): Long {
         val sizes = pages.map { BitmapLoader.readSize(it.processedImagePath) }.filter { it.first > 0 && it.second > 0 }
         return ExportSizeEstimator.estimateBytes(sizes, preset, format)
     }
 
     /**
-     * Estimativa medida: renderiza atÃ© [sampleCount] pÃ¡ginas em memÃ³ria com o preset e extrapola.
-     * Mais precisa que a heurÃ­stica, pois considera a compressÃ£o real do conteÃºdo.
+     * Estimativa medida: renderiza até [sampleCount] páginas em memória com o preset e extrapola.
+     * Mais precisa que a heurística, pois considera a compressão real do conteúdo.
      */
     fun measureEstimate(pages: List<PageEntity>, preset: QualityPreset, format: ExportFormat, sampleCount: Int = 2): Long {
         if (pages.isEmpty()) return 0L
@@ -80,7 +80,7 @@ class DocumentExporter {
             pages.forEachIndexed { index, page ->
                 val bitmap = loadScaled(page, preset) ?: return@forEachIndexed
                 try {
-                    // PÃ¡gina com largura A4 (595 pt) e proporÃ§Ã£o da imagem.
+                    // Página com largura A4 (595 pt) e proporção da imagem.
                     val pageWidth = A4_WIDTH_PT
                     val pageHeight = (pageWidth * bitmap.height.toFloat() / bitmap.width).roundToInt().coerceAtLeast(1)
                     val info = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, index + 1).create()
@@ -97,7 +97,7 @@ class DocumentExporter {
         }
     }
 
-    /** Carrega a pÃ¡gina processada aplicando a escala do preset (com downsampling seguro). */
+    /** Carrega a página processada aplicando a escala do preset (com downsampling seguro). */
     private fun loadScaled(page: PageEntity, preset: QualityPreset): Bitmap? {
         val (w, h) = BitmapLoader.readSize(page.processedImagePath)
         if (w <= 0 || h <= 0) return null

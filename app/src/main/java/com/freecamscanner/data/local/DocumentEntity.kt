@@ -13,7 +13,7 @@ data class DocumentEntity(
     val coverPagePath: String? = null,
 )
 
-/** ProjeÃ§Ã£o usada na Home: documento + contagem de pÃ¡ginas. */
+/** Projeção usada na Home: documento + contagem de páginas. */
 data class DocumentSummary(
     @Embedded val document: DocumentEntity,
     val pageCount: Int,

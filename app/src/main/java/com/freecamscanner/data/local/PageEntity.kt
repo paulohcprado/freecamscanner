@@ -23,7 +23,7 @@ data class PageEntity(
     val pageIndex: Int,
     val rawImagePath: String,
     val processedImagePath: String,
-    /** VÃ©rtices normalizados (0..1) na ordem TL, TR, BR, BL. Ver [com.freecamscanner.vision.CropPoints]. */
+    /** Vértices normalizados (0..1) na ordem TL, TR, BR, BL. Ver [com.freecamscanner.vision.CropPoints]. */
     val cropPointsJson: String,
     val rotationDegrees: Int = 0,
     /** Nome de [com.freecamscanner.domain.model.FilterType]. */

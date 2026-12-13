@@ -22,12 +22,12 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * CorreÃ§Ã£o de perspectiva + rotaÃ§Ã£o e filtros do EstÃºdio MÃ¡gico.
- * Todos os objetos [Mat] sÃ£o liberados em blocos try/finally.
+ * Correção de perspectiva + rotação e filtros do Estúdio Mágico.
+ * Todos os objetos [Mat] são liberados em blocos try/finally.
  */
 class ImageProcessor {
 
-    /** Pipeline completo: recorte em perspectiva + rotaÃ§Ã£o + filtro. */
+    /** Pipeline completo: recorte em perspectiva + rotação + filtro. */
     fun process(source: Bitmap, points: List<NormPoint>, rotation: Int, filter: FilterType): Bitmap {
         val warped = applyPerspectiveTransform(source, points, rotation)
         val filtered = applyFilter(warped, filter)
@@ -92,7 +92,7 @@ class ImageProcessor {
 
     // ------------------------------------------------------------------ Filtros OpenCV
 
-    /** LAB + CLAHE no canal L (remove sombras) + reforÃ§o de saturaÃ§Ã£o (assinaturas/carimbos). */
+    /** LAB + CLAHE no canal L (remove sombras) + reforço de saturação (assinaturas/carimbos). */
     private fun magicColor(bitmap: Bitmap): Bitmap {
         val rgba = Mat(); val rgb = Mat(); val lab = Mat(); val hsv = Mat()
         val labChannels = ArrayList<Mat>(3)
@@ -122,7 +122,7 @@ class ImageProcessor {
         }
     }
 
-    /** Estima o fundo iluminado (dilataÃ§Ã£o + blur largo) e divide a imagem por ele (Core.divide). */
+    /** Estima o fundo iluminado (dilatação + blur largo) e divide a imagem por ele (Core.divide). */
     private fun clearDoc(bitmap: Bitmap): Bitmap {
         val rgba = Mat(); val rgb = Mat()
         val channels = ArrayList<Mat>(3)
@@ -153,7 +153,7 @@ class ImageProcessor {
         }
     }
 
-    /** BinarizaÃ§Ã£o adaptativa Gaussiana para textos pequenos. */
+    /** Binarização adaptativa Gaussiana para textos pequenos. */
     private fun blackAndWhite(bitmap: Bitmap): Bitmap {
         val rgba = Mat(); val gray = Mat(); val bin = Mat()
         try {
@@ -185,7 +185,7 @@ class ImageProcessor {
         }
     }
 
-    // ------------------------------------------------------------------ UtilitÃ¡rios
+    // ------------------------------------------------------------------ Utilitários
 
     private fun matToBitmap(mat: Mat): Bitmap {
         val out = Bitmap.createBitmap(mat.cols(), mat.rows(), Bitmap.Config.ARGB_8888)

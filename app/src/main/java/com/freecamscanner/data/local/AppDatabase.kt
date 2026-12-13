@@ -22,7 +22,7 @@ abstract class AppDatabase : RoomDatabase() {
     }
 }
 
-/** AbstraÃ§Ã£o de transaÃ§Ã£o para permitir testes do repositÃ³rio sem Room. */
+/** Abstração de transação para permitir testes do repositório sem Room. */
 interface TransactionRunner {
     suspend fun <T> run(block: suspend () -> T): T
 }

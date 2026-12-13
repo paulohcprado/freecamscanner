@@ -6,22 +6,22 @@ import kotlin.math.roundToLong
 enum class QualityPreset(val label: String, val scale: Float, val jpegQuality: Int) {
     ORIGINAL("Original", 1.00f, 95),
     HIGH("Alta", 0.80f, 85),
-    MEDIUM("MÃ©dia", 0.50f, 75),
+    MEDIUM("Média", 0.50f, 75),
     LOW("Baixa", 0.25f, 60),
 }
 
 enum class ExportFormat(val label: String) {
-    PDF("PDF Ãšnico"),
+    PDF("PDF Único"),
     IMAGES("Imagens (JPG)"),
 }
 
-/** CÃ¡lculo puro (sem Android) do tamanho estimado da exportaÃ§Ã£o. */
+/** Cálculo puro (sem Android) do tamanho estimado da exportação. */
 object ExportSizeEstimator {
 
     private const val PDF_BASE_OVERHEAD = 1_200L
     private const val PDF_PAGE_OVERHEAD = 600L
 
-    /** Bytes por pixel mÃ©dios de JPEG em documentos digitalizados, por qualidade. */
+    /** Bytes por pixel médios de JPEG em documentos digitalizados, por qualidade. */
     fun jpegBytesPerPixel(quality: Int): Double = when {
         quality >= 95 -> 0.48
         quality >= 85 -> 0.26
@@ -36,7 +36,7 @@ object ExportSizeEstimator {
         return w * h
     }
 
-    /** Estimativa heurÃ­stica a partir das dimensÃµes das pÃ¡ginas. */
+    /** Estimativa heurística a partir das dimensões das páginas. */
     fun estimateBytes(pageSizes: List<Pair<Int, Int>>, preset: QualityPreset, format: ExportFormat): Long {
         if (pageSizes.isEmpty()) return 0L
         val bpp = jpegBytesPerPixel(preset.jpegQuality)
@@ -47,7 +47,7 @@ object ExportSizeEstimator {
         }
     }
 
-    /** Extrapola uma amostra medida (bytes de N pÃ¡ginas) para o total de pÃ¡ginas. */
+    /** Extrapola uma amostra medida (bytes de N páginas) para o total de páginas. */
     fun extrapolate(sampleBytes: Long, sampledPages: Int, totalPages: Int): Long {
         if (sampledPages <= 0 || totalPages <= 0) return 0L
         return (sampleBytes.toDouble() / sampledPages * totalPages).roundToLong()

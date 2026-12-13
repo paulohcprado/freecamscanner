@@ -69,7 +69,7 @@ class DocumentRepository(
     }
 
     suspend fun deleteDocument(id: Long) {
-        dao.deleteDocument(id) // pÃ¡ginas removidas via CASCADE
+        dao.deleteDocument(id) // páginas removidas via CASCADE
         storage.deleteDocumentDir(id)
     }
 
@@ -85,7 +85,7 @@ class DocumentRepository(
         storage.deleteFiles(page.rawImagePath, page.processedImagePath)
     }
 
-    /** Move a pÃ¡gina da posiÃ§Ã£o [from] para [to] e renumera os Ã­ndices. */
+    /** Move a página da posição [from] para [to] e renumera os índices. */
     suspend fun movePage(documentId: Long, from: Int, to: Int) {
         val ordered = dao.getPages(documentId).toMutableList()
         if (from !in ordered.indices || to !in ordered.indices || from == to) return
@@ -94,7 +94,7 @@ class DocumentRepository(
         reorderPages(documentId, ordered.map { it.id })
     }
 
-    /** Aplica uma nova ordem completa de pÃ¡ginas (lista de IDs). */
+    /** Aplica uma nova ordem completa de páginas (lista de IDs). */
     suspend fun reorderPages(documentId: Long, orderedIds: List<Long>) = transaction.run {
         val current = dao.getPages(documentId).associateBy { it.id }
         orderedIds.filter { it in current }.forEachIndexed { index, id ->

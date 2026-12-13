@@ -1,11 +1,11 @@
 package com.freecamscanner.domain.model
 
-/** Modos do EstÃºdio MÃ¡gico. */
+/** Modos do Estúdio Mágico. */
 enum class FilterType(val label: String) {
     ORIGINAL("Original"),
-    MAGIC_COLOR("Cor MÃ¡gica"),
+    MAGIC_COLOR("Cor Mágica"),
     CLEAR_DOC("Doc Limpo"),
-    BW_HIGH_CONTRAST("P&B NÃ­tido"),
+    BW_HIGH_CONTRAST("P&B Nítido"),
     GRAYSCALE("Tons de Cinza");
 
     companion object {

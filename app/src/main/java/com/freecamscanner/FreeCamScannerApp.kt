@@ -24,7 +24,7 @@ class FreeCamScannerApp : Application() {
     }
 }
 
-/** InjeÃ§Ã£o de dependÃªncias manual (sem frameworks), simples e offline. */
+/** Injeção de dependências manual (sem frameworks), simples e offline. */
 class AppContainer(context: Context) {
     private val database = AppDatabase.build(context)
     val storage = FileStorageManager(context)

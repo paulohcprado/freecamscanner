@@ -106,7 +106,7 @@ fun ExportBottomSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text("Exportar documento", style = MaterialTheme.typography.titleLarge)
-            Text("$pageCount pÃ¡gina(s) Â· processamento 100% offline", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("$pageCount página(s) · processamento 100% offline", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 ExportFormat.entries.forEachIndexed { index, format ->
@@ -129,7 +129,7 @@ fun ExportBottomSheet(
                 if (!state.estimatesMeasured) {
                     CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp)
                     Spacer(Modifier.size(6.dp))
-                    Text("calculandoâ€¦", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("calculando…", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -142,7 +142,7 @@ fun ExportBottomSheet(
                             Column(Modifier.padding(vertical = 6.dp)) {
                                 Text(preset.label, fontWeight = FontWeight.SemiBold)
                                 Text(
-                                    if (bytes != null) "â‰ˆ ${ExportSizeEstimator.formatSize(bytes)}" else "â€”",
+                                    if (bytes != null) "≈ ${ExportSizeEstimator.formatSize(bytes)}" else "—",
                                     style = MaterialTheme.typography.labelSmall,
                                 )
                             }

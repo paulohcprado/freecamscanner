@@ -9,9 +9,9 @@ import java.util.concurrent.atomic.AtomicLong
 /**
  * Gerencia os arquivos internos do app em `filesDir/scans/{docId}/`.
  *
- * Para cada pÃ¡gina sÃ£o mantidos dois arquivos (ediÃ§Ã£o nÃ£o destrutiva):
- *  - `raw_x.jpg`  â†’ imagem original normalizada (orientaÃ§Ã£o corrigida, lado maior â‰¤ 2400 px)
- *  - `proc_x.jpg` â†’ resultado com recorte, rotaÃ§Ã£o e filtro aplicados
+ * Para cada página são mantidos dois arquivos (edição não destrutiva):
+ *  - `raw_x.jpg`  → imagem original normalizada (orientação corrigida, lado maior ≤ 2400 px)
+ *  - `proc_x.jpg` → resultado com recorte, rotação e filtro aplicados
  */
 class FileStorageManager(
     private val scansRoot: File,
@@ -27,7 +27,7 @@ class FileStorageManager(
     fun documentDir(documentId: Long): File =
         File(scansRoot, documentId.toString()).apply { mkdirs() }
 
-    /** Cria um par (raw, proc) com chave Ãºnica, estÃ¡vel mesmo apÃ³s reordenaÃ§Ã£o de pÃ¡ginas. */
+    /** Cria um par (raw, proc) com chave única, estável mesmo após reordenação de páginas. */
     fun newPageFiles(documentId: Long): PageFiles {
         val key = sequence.incrementAndGet()
         val dir = documentDir(documentId)
@@ -55,7 +55,7 @@ class FileStorageManager(
     fun deleteDocumentDir(documentId: Long): Boolean =
         File(scansRoot, documentId.toString()).deleteRecursively()
 
-    /** DiretÃ³rio limpo para uma nova exportaÃ§Ã£o (compartilhado via FileProvider). */
+    /** Diretório limpo para uma nova exportação (compartilhado via FileProvider). */
     fun freshExportDir(): File {
         exportsRoot.mkdirs()
         exportsRoot.listFiles()?.forEach { it.deleteRecursively() }

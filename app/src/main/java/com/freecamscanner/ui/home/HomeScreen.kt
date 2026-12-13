@@ -147,7 +147,7 @@ fun HomeScreen(
 
             state.importProgress?.let { (done, total) ->
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-                    Text("Importando e detectando bordasÃ¢â‚¬Â¦ ${done.coerceAtMost(total)}/$total", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                    Text("Importando e detectando bordas… ${done.coerceAtMost(total)}/$total", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
                     Spacer(Modifier.height(6.dp))
                     LinearProgressIndicator(
                         progress = { if (total == 0) 0f else done / total.toFloat() },
@@ -213,7 +213,7 @@ fun HomeScreen(
             onDismissRequest = { deleteTarget = null },
             icon = { Icon(Icons.Outlined.Delete, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Excluir documento?") },
-            text = { Text("\"${target.document.title}\" e suas ${target.pageCount} pÃƒÂ¡gina(s) serÃƒÂ£o removidos permanentemente deste aparelho.") },
+            text = { Text("\"${target.document.title}\" e suas ${target.pageCount} página(s) serão removidos permanentemente deste aparelho.") },
             confirmButton = {
                 TextButton(onClick = { vm.delete(target.document.id); deleteTarget = null }) {
                     Text("Excluir", color = MaterialTheme.colorScheme.error)
@@ -239,9 +239,9 @@ private fun HomeHeader(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            AppLogo()
+            AppLogo(modifier = Modifier.weight(1f), markSize = 38.dp)
+            Spacer(Modifier.width(8.dp))
             Surface(
                 onClick = onOpenHelp,
                 shape = CircleShape,
@@ -249,9 +249,9 @@ private fun HomeHeader(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
@@ -264,6 +264,8 @@ private fun HomeHeader(
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        softWrap = false,
                     )
                 }
             }
@@ -352,7 +354,7 @@ private fun DocumentCard(
                 Text(formatDate(doc.updatedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Box {
-                IconButton(onClick = { menuOpen = true }) { Icon(Icons.Outlined.MoreVert, "Mais opÃƒÂ§ÃƒÂµes") }
+                IconButton(onClick = { menuOpen = true }) { Icon(Icons.Outlined.MoreVert, "Mais opções") }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
                         text = { Text("Renomear") },
@@ -395,7 +397,7 @@ private fun EmptyState(hasQuery: Boolean) {
         Spacer(Modifier.height(8.dp))
         Text(
             if (hasQuery) "Tente outro termo de busca."
-            else "Toque em Digitalizar para usar a cÃƒÂ¢mera ou importe imagens da galeria. Tudo fica 100% offline no seu aparelho.",
+            else "Toque em Digitalizar para usar a câmera ou importe imagens da galeria. Tudo fica 100% offline no seu aparelho.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -404,4 +406,4 @@ private fun EmptyState(hasQuery: Boolean) {
 }
 
 private fun formatDate(millis: Long): String =
-    SimpleDateFormat("dd MMM yyyy Ã‚Â· HH:mm", Locale("pt", "BR")).format(Date(millis))
+    SimpleDateFormat("dd MMM yyyy · HH:mm", Locale("pt", "BR")).format(Date(millis))

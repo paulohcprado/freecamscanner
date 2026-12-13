@@ -98,7 +98,7 @@ fun CropEditorScreen(
             IconButton(onClick = handleBack, enabled = !state.isSaving) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Voltar", tint = Color.White) }
             Column(Modifier.weight(1f)) {
                 Text("Ajustar recorte", color = Color.White, style = MaterialTheme.typography.titleMedium)
-                Text("Arraste os vÃ©rtices ou as arestas", color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.labelSmall)
+                Text("Arraste os vértices ou as arestas", color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.labelSmall)
             }
         }
 
@@ -169,7 +169,7 @@ private fun CropCanvas(
                     onDragStart = { start ->
                         val rect = fitRect(Size(size.width.toFloat(), size.height.toFloat()), image, 24.dp.toPx())
                         val handles = handlePositions(currentPoints, rect)
-                        // vÃ©rtices tÃªm prioridade sobre pontos mÃ©dios
+                        // vértices têm prioridade sobre pontos médios
                         val corner = (0..3).minByOrNull { (handles[it] - start).getDistance() }
                             ?.takeIf { (handles[it] - start).getDistance() <= hitRadius }
                         val mid = (4..7).minByOrNull { (handles[it] - start).getDistance() }
@@ -312,7 +312,7 @@ private fun fitRect(container: Size, image: ImageBitmap, padding: Float): Rect {
     return Rect(left, top, left + w, top + h)
 }
 
-/** Ãndices 0..3 = vÃ©rtices (TL, TR, BR, BL); 4..7 = pontos mÃ©dios das arestas. */
+/** Índices 0..3 = vértices (TL, TR, BR, BL); 4..7 = pontos médios das arestas. */
 private fun handlePositions(points: List<NormPoint>, rect: Rect): List<Offset> {
     val corners = points.map { Offset(rect.left + it.x * rect.width, rect.top + it.y * rect.height) }
     val mids = (0..3).map { i -> (corners[i] + corners[(i + 1) % 4]) / 2f }

@@ -2,7 +2,7 @@
 
 ## Security & Privacy by Design
 
-**FreeCamScanner** (`com.pcestari.freecamscanner`) was engineered from the ground up with an offline-first, zero-telemetry architecture so sensitive documents (contracts, IDs, receipts, medical records) never leave your Android device unless you explicitly share them.
+**FreeCamScanner** (`com.freecamscanner`) was engineered from the ground up with an offline-first, zero-telemetry architecture so sensitive documents (contracts, IDs, receipts, medical records) never leave your Android device unless you explicitly share them.
 
 ### Core Architectural Controls
 
@@ -18,7 +18,7 @@
    - `android:allowBackup="false"` and `android:fullBackupContent="false"` prevent unencrypted cloud or ADB backups of scanned documents stored in the app's private internal directory and Room SQLite database.
 
 4. **Android 15/16 Native 16 KB Memory Page Compliance**
-   - Packaged with `useLegacyPackaging = false` and native `arm64-v8a` shared libraries aligned to `16,384 bytes` (`PT_LOAD p_align = 0x4000` and uncompressed ZIP data offset `mod 16384 = 0`).
+   - Packaged with `useLegacyPackaging = false` and `arm64-v8a` ABI targeting (`ndk { abiFilters += listOf("arm64-v8a") }`).
 
 ---
 

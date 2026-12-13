@@ -3,4 +3,4 @@
 -dontwarn org.opencv.**
 
 # Room entities
--keep class com.pcestari.freecamscanner.data.local.** { *; }
+-keep class com.freecamscanner.data.local.** { *; }

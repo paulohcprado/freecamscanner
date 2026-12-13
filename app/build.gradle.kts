@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.pcestari.freecamscanner"
+    namespace = "com.freecamscanner"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pcestari.freecamscanner"
+        applicationId = "com.freecamscanner"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

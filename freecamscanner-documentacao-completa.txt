@@ -1,40 +1,31 @@
- 1 | # Arquitetura do App Free CamScanner (com.pcestari.freecamscanner)
- 2 | 
- 3 | ## Stack Técnica
- 4 | - Linguagem: Kotlin
- 5 | - Framework: Android Jetpack (Compose, CameraX)
- 6 | - Processamento de Imagem: OpenCV
- 7 | - NDK: Para bibliotecas nativas
- 8 | 
- 9 | ## Telas e Classes Existentes
-10 | 1. **CameraScreen**
-11 |    - Captura de documento via câmera
-12 |    - Integração com DocumentEdgeDetector
-13 |    - Live overlay de bordas
-14 | 
-15 | 2. **CropEditorScreen**
-16 |    - Edição de documento capturado
-17 |    - Recebe pontos de corte do DocumentEdgeDetector
-18 | 
-19 | 3. **DocumentEdgeDetector**
-20 |    - Detecção de bordas com OpenCV
-21 |    - Processamento de imagem para identificar documentos
-22 | 
-23 | 4. **ScanPipeline**
-24 |    - Pipeline de escaneamento (integra DocumentEdgeDetector e ImageProcessor)
-25 | 
-26 | 5. **FreeCamScannerApp**
-27 |    - Configuração global da aplicação
-28 |    - Inicialização de componentes (OpenCV, DocumentEdgeDetector)
-29 | 
-30 | ## Histórico de Implementações
-31 | - 2026-12-11: Criação de .clinerules e início da documentação
-32 | - 2026-12-11: Início da implementação de detecção de bordas com OpenCV
-33 | - 2026-12-11: Finalização de DocumentEdgeDetector.kt e CameraScreen.kt
-34 | 
-35 | ## Backlog Atual
-36 | 1. ✅ Implementar detecção de bordas com OpenCV (concluído)
-37 | 2. ✅ Adicionar overlay ao vivo na câmera (concluído)
-38 | 3. ⚠️ Corrigir alinhamento de 16KB para bibliotecas nativas
-39 | 4. 📝 Documentar todas as mudanças em reecamscanner-documentacao-completa.txt (atualizado)
-40 | 5. 🧪 Testar precisão do overlay em condições extremas (low-light, documentos inclinados)
+# Arquitetura do App FreeCamScanner (com.freecamscanner)
+
+## Motivação
+Alternativa 100% gratuita, offline e open-source criada em resposta à comercialização agressiva do CamScanner original (recursos básicos pagos, versão gratuita saturada de propagandas, marca d'água nos arquivos exportados e upload para nuvem).
+
+## Stack Técnica
+- Linguagem: Kotlin 2.0.21 + Coroutines + StateFlow
+- UI: Jetpack Compose (Material 3) + Navigation Compose + SplashScreen API
+- Câmera: CameraX 1.4.1 (`ImageCapture` + `ImageAnalysis`)
+- Visão Computacional: OpenCV Android SDK 4.12.0 (`arm64-v8a`, `useLegacyPackaging = false` para páginas de 16 KB)
+- Persistência Local: Room Database 2.6.1 (SQLite + KSP) + armazenamento interno privado (`raw_x.jpg` e `proc_x.jpg`)
+- Miniaturas: Coil 2.7.0
+- Exportação: `android.graphics.pdf.PdfDocument` nativo + `FileProvider`
+
+## Telas e Fluxo
+1. **HomeScreen**: Cabeçalho com marca, botão de Ajuda, busca em tempo real, grade de documentos com contagem de páginas, ações rápidas para Câmera e Photo Picker da Galeria.
+2. **CameraScreen**: Preview em tela cheia, detecção ao vivo com projeção exata `FILL_CENTER` + suavização temporal, modos Documento Único e Múltiplas Páginas (Lote), flash e grade.
+3. **CropEditorScreen**: Ajuste fino dos 4 vértices e pontos médios das arestas com lupa ampliada (2.5x), botões Auto e Tudo.
+4. **StudioReviewScreen**: Carrossel com prévia lateral, contador fixo "Página X de Y" com setas, roleta de miniaturas sincronizada, Estúdio Mágico (Original, Cor Mágica, Doc Limpo, P&B Nítido, Tons de Cinza), aplicar filtro em lote e grade de reordenação drag-and-drop.
+5. **ExportBottomSheet**: Exportação em PDF Único ou Imagens (JPG) com 4 presets de qualidade e estimador dinâmico de tamanho em KB/MB.
+6. **HelpScreen**: Guia passo a passo integrado no app.
+
+## Detecção de Bordas (`DocumentEdgeDetector`)
+Pipeline multi-estratégia (Multi-Canny + LAB L-channel/Otsu/Morfologia + Limiar Adaptativo) avaliando contornos com `RETR_LIST`, `convexHull` e múltiplos epsilons de `approxPolyDP`, ranqueados por `CropPoints.scoreQuad`.
+
+## Status
+- Pacote migrado para `com.freecamscanner`
+- Detecção de bordas multi-estratégia + projeção `FILL_CENTER` implementadas
+- Roleta de miniaturas + contador `Página X de Y` implementados
+- Guia de ajuda integrado + documentação GitHub atualizada
+- Testes unitários atualizados e validados
